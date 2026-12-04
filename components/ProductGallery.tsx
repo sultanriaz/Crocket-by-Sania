@@ -44,7 +44,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative aspect-[8/9] w-full touch-pan-y overflow-hidden rounded-3xl border border-[#E7DDD0] bg-[#F3ECE2] shadow-xs"
+        className="relative aspect-square w-full touch-pan-y overflow-hidden rounded-3xl border border-[#E7DDD0] bg-[#F3ECE2] shadow-xs sm:aspect-[8/9]"
       >
         <Image
           src={safeImages[activeIndex]}

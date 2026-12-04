@@ -72,15 +72,15 @@ export default function HowToOrderPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
+    <div className="mx-auto max-w-4xl px-4 pt-6 pb-24 sm:px-6 sm:py-16">
       <div className="text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B35C5C]">
           Ordering Guide
         </p>
-        <h1 className="mt-1 font-serif text-3xl font-semibold text-[#2D2420] sm:text-4xl">
+        <h1 className="mt-1 font-serif text-2xl font-semibold text-[#2D2420] sm:text-4xl">
           How to Order &amp; FAQs
         </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#5E4E46] sm:text-base">
+        <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[#5E4E46] sm:mt-3 sm:text-base">
           Ordering is simple and personal. Everything goes through WhatsApp (
           {siteConfig.whatsapp.display}) so you can ask questions, swap colors,
           or request custom sizes before anything is made.
@@ -88,21 +88,21 @@ export default function HowToOrderPage() {
       </div>
 
       {/* 4 Steps */}
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4">
         {steps.map((s) => (
           <div
             key={s.num}
-            className="rounded-2xl border border-[#E7DDD0] bg-white p-5 shadow-xs"
+            className="rounded-2xl border border-[#E7DDD0] bg-white p-4 shadow-xs sm:p-5"
           >
             <div className="flex items-center gap-3">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F4E4E2] font-serif text-sm font-bold text-[#9B4B4B]">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F4E4E2] font-serif text-xs font-bold text-[#9B4B4B] sm:h-9 sm:w-9 sm:text-sm">
                 {s.num}
               </span>
-              <h2 className="font-serif text-lg font-semibold text-[#2D2420]">
+              <h2 className="font-serif text-base font-semibold text-[#2D2420] sm:text-lg">
                 {s.title}
               </h2>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-[#5E4E46]">
+            <p className="mt-2 text-xs leading-relaxed text-[#5E4E46] sm:mt-3 sm:text-sm">
               {s.body}
             </p>
           </div>
@@ -110,15 +110,15 @@ export default function HowToOrderPage() {
       </div>
 
       {/* FAQ Accordion */}
-      <section className="mt-14">
-        <h2 className="mb-5 font-serif text-2xl font-semibold text-[#2D2420]">
+      <section className="mt-9 sm:mt-14">
+        <h2 className="mb-4 font-serif text-xl font-semibold text-[#2D2420] sm:mb-5 sm:text-2xl">
           Frequently Asked Questions
         </h2>
         <FaqAccordion items={faqItems} />
       </section>
 
       {/* Bottom CTA */}
-      <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-3xl border border-[#E7DDD0] bg-[#F8F1E7] p-6 text-center sm:flex-row sm:p-8 sm:text-left">
+      <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-3xl border border-[#E7DDD0] bg-[#F8F1E7] p-5 text-center sm:mt-12 sm:flex-row sm:p-8 sm:text-left">
         <div>
           <h3 className="font-serif text-xl font-semibold text-[#2D2420]">
             Still have a question or custom request?

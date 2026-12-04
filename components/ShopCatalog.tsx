@@ -79,10 +79,10 @@ export function ShopCatalog({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Filter & Search Bar */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-[#E7DDD0] bg-white p-4 shadow-xs sm:p-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-2.5 rounded-2xl border border-[#E7DDD0] bg-white p-3 shadow-xs sm:gap-4 sm:p-5">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           {/* Search Input */}
           <div className="relative flex-1">
             <Search

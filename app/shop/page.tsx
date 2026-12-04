@@ -17,18 +17,18 @@ export default function ShopPage() {
   const siteUrl = getSiteUrl();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-8 pb-24 sm:px-6 sm:py-14">
-      <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#E7DDD0] pb-6 sm:flex-row sm:items-end">
+    <div className="mx-auto max-w-6xl px-4 pt-5 pb-24 sm:px-6 sm:py-14">
+      <div className="mb-5 flex flex-col justify-between gap-3 border-b border-[#E7DDD0] pb-4 sm:mb-8 sm:flex-row sm:items-end sm:gap-4 sm:pb-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B35C5C]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B35C5C] sm:text-xs">
             Full Catalogue
           </p>
-          <h1 className="mt-1 font-serif text-3xl font-semibold text-[#2D2420] sm:text-4xl">
+          <h1 className="mt-0.5 font-serif text-2xl font-semibold text-[#2D2420] sm:mt-1 sm:text-4xl">
             Shop Handmade Crochet
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5E4E46] sm:text-base">
+          <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[#5E4E46] sm:mt-2 sm:text-base">
             Filter by category, search by item or color, and tap any piece to
-            pick your size and order directly on WhatsApp.
+            order on WhatsApp.
           </p>
         </div>
 
@@ -36,6 +36,7 @@ export default function ShopPage() {
           message={buildCustomOrderMessage()}
           label="Custom Order"
           variant="soft"
+          size="sm"
           className="self-start sm:self-auto"
         />
       </div>

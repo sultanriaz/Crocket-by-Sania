@@ -27,7 +27,7 @@ const ProductGallery = dynamic(
   () => import("@/components/ProductGallery").then((m) => m.ProductGallery),
   {
     loading: () => (
-      <div className="aspect-[8/9] w-full animate-pulse rounded-3xl bg-[#F3ECE2]" />
+      <div className="aspect-square w-full animate-pulse rounded-3xl bg-[#F3ECE2] sm:aspect-[8/9]" />
     ),
   }
 );
@@ -84,7 +84,7 @@ export function ProductDetailClient({
 
   return (
     <>
-      <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className="grid gap-5 lg:grid-cols-12 lg:gap-12">
         {/* Left: Gallery */}
         <div className="lg:col-span-6">
           <ProductGallery images={product.images} productName={product.name} />
@@ -108,12 +108,12 @@ export function ProductDetailClient({
             )}
           </div>
 
-          <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#2D2420] sm:text-4xl">
+          <h1 className="mt-2.5 font-serif text-2xl font-semibold tracking-tight text-[#2D2420] sm:mt-3 sm:text-4xl">
             {product.name}
           </h1>
 
-          <div className="mt-3 flex items-baseline gap-3">
-            <p className="font-serif text-2xl font-bold text-[#B35C5C]">
+          <div className="mt-2 flex items-baseline gap-3 sm:mt-3">
+            <p className="font-serif text-xl font-bold text-[#B35C5C] sm:text-2xl">
               {formatPrice(product.price)}
             </p>
             {product.price !== null && product.madeToOrder && (
