@@ -329,13 +329,13 @@ export function ProductDetailClient({
       </div>
 
       {/* Mobile Sticky Bottom WhatsApp Bar */}
-      <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#E7DDD0] bg-[#FAF6F0]/95 px-3.5 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
+      <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#E7DDD0] bg-[#FAF6F0]/95 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
         <div className="flex items-center gap-2">
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs font-medium text-[#5E4E46]">
               {product.name}
             </p>
-            <p className="font-serif text-sm font-bold text-[#2D2420]">
+            <p className="truncate font-serif text-sm font-bold text-[#2D2420]">
               {formatPrice(product.price)}
             </p>
           </div>
@@ -355,10 +355,12 @@ export function ProductDetailClient({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#1E7D46] px-4 py-2 text-sm font-semibold text-white shadow-sm"
+            aria-label={`Order ${product.name} on WhatsApp`}
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#1E7D46] px-3.5 py-2 text-xs font-semibold text-white shadow-sm min-[390px]:px-4 min-[390px]:text-sm"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            <span>Order on WhatsApp</span>
+            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="min-[390px]:hidden">WhatsApp</span>
+            <span className="hidden min-[390px]:inline">Order on WhatsApp</span>
           </a>
         </div>
       </div>

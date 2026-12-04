@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 interface BrandLogoProps {
   size?: "sm" | "md";
   showSubtitle?: boolean;
+  subtitleClassName?: string;
   className?: string;
 }
 
@@ -14,6 +15,7 @@ interface BrandLogoProps {
 export function BrandLogo({
   size = "md",
   showSubtitle = false,
+  subtitleClassName,
   className,
 }: BrandLogoProps) {
   const isSmall = size === "sm";
@@ -21,7 +23,7 @@ export function BrandLogo({
   return (
     <span
       className={clsx(
-        "inline-flex items-center",
+        "inline-flex min-w-0 items-center",
         isSmall ? "gap-1.5" : "gap-2.5",
         className
       )}
@@ -30,7 +32,7 @@ export function BrandLogo({
         viewBox="0 0 48 48"
         className={clsx(
           "shrink-0 transition-transform duration-300 group-hover:scale-105",
-          isSmall ? "h-8 w-8" : "h-10 w-10 sm:h-11 sm:w-11"
+          isSmall ? "h-7 w-7 sm:h-8 sm:w-8" : "h-10 w-10 lg:h-11 lg:w-11"
         )}
         aria-hidden="true"
       >
@@ -74,17 +76,22 @@ export function BrandLogo({
         />
       </svg>
 
-      <span className="flex flex-col leading-none">
+      <span className="flex min-w-0 flex-col leading-none">
         <span
           className={clsx(
             "whitespace-nowrap font-serif font-semibold tracking-tight text-[#2D2420]",
-            isSmall ? "text-[15px]" : "text-lg lg:text-xl"
+            isSmall ? "text-[15px] sm:text-lg" : "text-lg xl:text-xl"
           )}
         >
           {siteConfig.brandName}
         </span>
         {showSubtitle && (
-          <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#55705A]">
+          <span
+            className={clsx(
+              "mt-0.5 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.18em] text-[#55705A]",
+              subtitleClassName
+            )}
+          >
             Handmade Knit &amp; Crochet
           </span>
         )}

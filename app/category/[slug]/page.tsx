@@ -61,7 +61,7 @@ export default async function CategoryPage({
   const siteUrl = getSiteUrl();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-6xl px-4 pt-8 pb-24 sm:px-6 sm:py-14">
       <Link
         href="/shop"
         className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-[#5E4E46] transition-colors hover:text-[#B35C5C]"

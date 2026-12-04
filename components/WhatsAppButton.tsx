@@ -67,8 +67,8 @@ export function WhatsAppButton({
 }
 
 /**
- * Floating bottom-right WhatsApp button visible on every page.
- * Shifts above the mobile sticky product bar on /product/* routes.
+ * Floating bottom-right WhatsApp button.
+ * Hidden on mobile product detail pages (< md) where the sticky bottom bar already provides WhatsApp ordering.
  */
 export function FloatingWhatsApp() {
   const pathname = usePathname();
@@ -82,10 +82,10 @@ export function FloatingWhatsApp() {
       rel="noopener noreferrer"
       aria-label="Chat with Crochet by Sania on WhatsApp"
       className={clsx(
-        "fixed right-4 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1E7D46] text-white shadow-lg ring-4 ring-[#FAF6F0]/90 transition-transform duration-200 hover:scale-105 hover:bg-[#176638] sm:right-6 sm:bottom-6 sm:h-14 sm:w-auto sm:gap-2.5 sm:px-5",
+        "fixed right-3.5 z-30 h-12 w-12 items-center justify-center rounded-full bg-[#1E7D46] text-white shadow-lg ring-4 ring-[#FAF6F0]/90 transition-transform duration-200 hover:scale-105 hover:bg-[#176638] sm:right-6 sm:bottom-6 sm:h-14 sm:w-auto sm:gap-2.5 sm:px-5",
         isProductPage
-          ? "bottom-[calc(5.25rem+env(safe-area-inset-bottom))] md:bottom-6"
-          : "bottom-[calc(1.25rem+env(safe-area-inset-bottom))]"
+          ? "hidden md:inline-flex"
+          : "bottom-[calc(0.875rem+env(safe-area-inset-bottom))] inline-flex"
       )}
     >
       <MessageCircle className="h-6 w-6 shrink-0" aria-hidden="true" />
