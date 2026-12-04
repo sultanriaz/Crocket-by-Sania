@@ -44,7 +44,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative aspect-[8/9] w-full overflow-hidden rounded-3xl border border-[#E7DDD0] bg-[#F3ECE2] shadow-xs"
+        className="relative aspect-[8/9] w-full touch-pan-y overflow-hidden rounded-3xl border border-[#E7DDD0] bg-[#F3ECE2] shadow-xs"
       >
         <Image
           src={safeImages[activeIndex]}
@@ -93,7 +93,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
       </div>
 
       {safeImages.length > 1 && (
-        <div className="flex gap-3">
+        <div className="no-scrollbar flex gap-2.5 overflow-x-auto pb-1 sm:gap-3">
           {safeImages.map((src, idx) => (
             <button
               key={src + idx}
@@ -101,7 +101,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
               onClick={() => setActiveIndex(idx)}
               aria-label={`Select thumbnail ${idx + 1} for ${productName}`}
               className={clsx(
-                "relative h-20 w-20 overflow-hidden rounded-2xl border-2 bg-[#F3ECE2] transition-all",
+                "relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 bg-[#F3ECE2] transition-all sm:h-20 sm:w-20",
                 activeIndex === idx
                   ? "border-[#B35C5C] ring-2 ring-[#B35C5C]/25"
                   : "border-[#E7DDD0] opacity-75 hover:opacity-100"

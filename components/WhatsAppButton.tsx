@@ -1,4 +1,7 @@
+"use client";
+
 import React from "react";
+import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import clsx from "clsx";
 import { buildGeneralInquiryMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -65,9 +68,11 @@ export function WhatsAppButton({
 
 /**
  * Floating bottom-right WhatsApp button visible on every page.
- * Safe-area aware and positioned to stay clear of mobile sticky bars.
+ * Shifts above the mobile sticky product bar on /product/* routes.
  */
 export function FloatingWhatsApp() {
+  const pathname = usePathname();
+  const isProductPage = pathname.startsWith("/product/");
   const url = buildWhatsAppUrl(buildGeneralInquiryMessage());
 
   return (
@@ -76,7 +81,12 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Crochet by Sania on WhatsApp"
-      className="fixed right-4 bottom-20 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1E7D46] text-white shadow-lg ring-4 ring-[#FAF6F0]/90 transition-transform duration-200 hover:scale-105 hover:bg-[#176638] sm:right-6 sm:bottom-6 sm:h-14 sm:w-auto sm:gap-2.5 sm:px-5"
+      className={clsx(
+        "fixed right-4 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1E7D46] text-white shadow-lg ring-4 ring-[#FAF6F0]/90 transition-transform duration-200 hover:scale-105 hover:bg-[#176638] sm:right-6 sm:bottom-6 sm:h-14 sm:w-auto sm:gap-2.5 sm:px-5",
+        isProductPage
+          ? "bottom-[calc(5.25rem+env(safe-area-inset-bottom))] md:bottom-6"
+          : "bottom-[calc(1.25rem+env(safe-area-inset-bottom))]"
+      )}
     >
       <MessageCircle className="h-6 w-6 shrink-0" aria-hidden="true" />
       <span className="hidden text-sm font-semibold sm:inline">WhatsApp</span>

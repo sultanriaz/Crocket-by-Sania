@@ -47,9 +47,9 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[#E7DDD0] bg-[#FAF6F0]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-[72px] sm:px-6">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-3 sm:h-[72px] sm:px-6">
           {/* Mobile menu button */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center md:hidden">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -64,7 +64,7 @@ export function Header() {
           {/* Brand Logo */}
           <Link
             href="/"
-            className="group flex items-center rounded-full py-1 pr-2 transition-opacity hover:opacity-90"
+            className="group flex items-center rounded-full py-1 pr-1 transition-opacity hover:opacity-90 sm:pr-2"
           >
             <BrandLogo showSubtitle className="hidden sm:inline-flex" />
             <BrandLogo size="sm" className="sm:hidden" />
@@ -98,7 +98,7 @@ export function Header() {
           </nav>
 
           {/* Right Actions: Socials + Basket + Developer */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             {siteConfig.socials.map((social) => (
               <a
                 key={social.id}
@@ -106,7 +106,7 @@ export function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Follow ${siteConfig.brandName} on ${social.name}`}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#5E4E46] transition-colors hover:bg-[#F4E4E2] hover:text-[#B35C5C] sm:h-11 sm:w-11"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#5E4E46] transition-colors hover:bg-[#F4E4E2] hover:text-[#B35C5C]"
               >
                 <SocialIcon icon={social.icon} className="h-5 w-5" />
               </a>
@@ -116,7 +116,7 @@ export function Header() {
               type="button"
               onClick={openDrawer}
               aria-label={`Open order basket${isHydrated && totalCount > 0 ? ` (${totalCount} items)` : ""}`}
-              className="relative inline-flex h-11 items-center gap-2 rounded-full border border-[#E7DDD0] bg-white px-3 text-sm font-semibold text-[#2D2420] shadow-xs transition-colors hover:border-[#B35C5C]/40 hover:bg-[#F8F1E7] lg:px-3.5"
+              className="relative inline-flex h-11 items-center gap-1.5 rounded-full border border-[#E7DDD0] bg-white px-2.5 text-sm font-semibold text-[#2D2420] shadow-xs transition-colors hover:border-[#B35C5C]/40 hover:bg-[#F8F1E7] sm:gap-2 sm:px-3 lg:px-3.5"
             >
               <ShoppingBag className="h-4 w-4 text-[#B35C5C]" aria-hidden="true" />
               <span className="hidden lg:inline">Basket</span>

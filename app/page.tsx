@@ -99,23 +99,23 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <section className="crochet-pattern-bg border-b border-[#E7DDD0]">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
-          <div className="space-y-6 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E6C9C6] bg-[#F4E4E2]/80 px-3.5 py-1.5 text-xs font-semibold text-[#9B4B4B]">
+        <div className="mx-auto grid max-w-6xl items-center gap-7 px-4 py-7 sm:gap-10 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
+          <div className="space-y-4 sm:space-y-6 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E6C9C6] bg-[#F4E4E2]/80 px-3 py-1 text-[11px] font-semibold text-[#9B4B4B] sm:px-3.5 sm:py-1.5 sm:text-xs">
               <span>Hand-knitted &amp; crocheted in small batches</span>
             </div>
 
-            <h1 className="font-serif text-4xl leading-[1.12] font-semibold tracking-tight text-[#2D2420] sm:text-5xl lg:text-[3.35rem]">
+            <h1 className="font-serif text-[1.95rem] leading-[1.15] font-semibold tracking-tight text-[#2D2420] sm:text-5xl lg:text-[3.35rem]">
               Warmth stitched by hand for little ones &amp; loved ones.
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-[#5E4E46] sm:text-lg">
+            <p className="max-w-xl text-sm leading-relaxed text-[#5E4E46] sm:text-lg">
               {siteConfig.tagline} Explore cozy baby hats, mufflers, winter
               dresses, matching sets, booties, and keepsake blankets—ordered
               directly on WhatsApp.
             </p>
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
               <Link
                 href="/shop"
                 className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#B35C5C] px-7 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-[#9B4B4B]"
@@ -173,7 +173,7 @@ export default function HomePage() {
           actionHref="/shop"
         />
 
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
           {categories.map((cat) => (
             <CategoryTile key={cat.slug} category={cat} />
           ))}
@@ -192,7 +192,7 @@ export default function HomePage() {
           actionHref="/shop"
         />
 
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-4">
           {featuredProducts.map((product) => (
             <ProductCard
               key={product.id}
@@ -214,7 +214,7 @@ export default function HomePage() {
             actionHref="/shop"
           />
 
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-4">
             {newArrivals.map((product) => (
               <ProductCard
                 key={product.id}

@@ -329,8 +329,8 @@ export function ProductDetailClient({
       </div>
 
       {/* Mobile Sticky Bottom WhatsApp Bar */}
-      <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#E7DDD0] bg-[#FAF6F0]/95 px-4 py-2.5 backdrop-blur-md md:hidden">
-        <div className="flex items-center gap-3">
+      <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#E7DDD0] bg-[#FAF6F0]/95 px-3.5 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
+        <div className="flex items-center gap-2">
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs font-medium text-[#5E4E46]">
               {product.name}
@@ -339,11 +339,23 @@ export function ProductDetailClient({
               {formatPrice(product.price)}
             </p>
           </div>
+          <button
+            type="button"
+            onClick={handleAddToBasket}
+            aria-label={`Add ${product.name} to basket`}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#B35C5C] bg-[#F4E4E2]/70 text-[#9B4B4B]"
+          >
+            {addedFeedback ? (
+              <Check className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#1E7D46] px-5 py-2 text-sm font-semibold text-white shadow-sm"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#1E7D46] px-4 py-2 text-sm font-semibold text-white shadow-sm"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Order on WhatsApp</span>

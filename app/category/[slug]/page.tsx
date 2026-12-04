@@ -70,7 +70,7 @@ export default async function CategoryPage({
         <span>Back to full shop</span>
       </Link>
 
-      <div className="mt-4 mb-8 flex flex-col justify-between gap-5 rounded-3xl border border-[#E7DDD0] bg-white p-6 shadow-xs sm:flex-row sm:items-end sm:p-8">
+      <div className="mt-4 mb-6 flex flex-col justify-between gap-4 rounded-3xl border border-[#E7DDD0] bg-white p-5 shadow-xs sm:mb-8 sm:flex-row sm:items-end sm:gap-5 sm:p-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#55705A]">
             Collection
@@ -94,7 +94,7 @@ export default async function CategoryPage({
       {/* Category Switcher Pills */}
       <nav
         aria-label="Browse other categories"
-        className="mb-6 flex gap-2 overflow-x-auto pb-1"
+        className="no-scrollbar mb-6 flex gap-2 overflow-x-auto pb-1"
       >
         {categories.map((cat) => (
           <Link

@@ -12,7 +12,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[#E7DDD0] bg-[#F3ECE2]/75 text-[#2D2420]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <div className="mx-auto max-w-6xl px-4 pt-12 pb-24 sm:px-6 sm:py-16">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand summary */}
           <div className="space-y-4 md:col-span-4">
@@ -55,7 +55,7 @@ export function Footer() {
             <h3 className="font-serif text-base font-semibold text-[#2D2420]">
               Collections
             </h3>
-            <ul className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2 md:grid-cols-1">
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 md:grid-cols-1">
               {categories.map((cat) => (
                 <li key={cat.slug}>
                   <Link

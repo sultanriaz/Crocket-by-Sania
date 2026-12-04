@@ -19,12 +19,18 @@ export function BrandLogo({
   const isSmall = size === "sm";
 
   return (
-    <span className={clsx("inline-flex items-center gap-2.5", className)}>
+    <span
+      className={clsx(
+        "inline-flex items-center",
+        isSmall ? "gap-1.5" : "gap-2.5",
+        className
+      )}
+    >
       <svg
         viewBox="0 0 48 48"
         className={clsx(
           "shrink-0 transition-transform duration-300 group-hover:scale-105",
-          isSmall ? "h-9 w-9" : "h-10 w-10 sm:h-11 sm:w-11"
+          isSmall ? "h-8 w-8" : "h-10 w-10 sm:h-11 sm:w-11"
         )}
         aria-hidden="true"
       >
@@ -71,8 +77,8 @@ export function BrandLogo({
       <span className="flex flex-col leading-none">
         <span
           className={clsx(
-            "font-serif font-semibold tracking-tight text-[#2D2420]",
-            isSmall ? "text-lg" : "text-lg lg:text-xl"
+            "whitespace-nowrap font-serif font-semibold tracking-tight text-[#2D2420]",
+            isSmall ? "text-[15px]" : "text-lg lg:text-xl"
           )}
         >
           {siteConfig.brandName}

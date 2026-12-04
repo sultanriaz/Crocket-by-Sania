@@ -93,9 +93,9 @@ export function ShopCatalog({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search baby hats, mufflers, dresses, colors..."
+              placeholder="Search hats, mufflers, dresses..."
               aria-label="Search crochet products"
-              className="min-h-[44px] w-full rounded-full border border-[#E7DDD0] bg-[#FAF6F0] pr-10 pl-10 text-sm text-[#2D2420] placeholder:text-[#5E4E46]/70 focus:border-[#B35C5C] focus:bg-white focus:outline-none"
+              className="min-h-[44px] w-full rounded-full border border-[#E7DDD0] bg-[#FAF6F0] pr-10 pl-10 text-base text-[#2D2420] placeholder:text-[#5E4E46]/70 focus:border-[#B35C5C] focus:bg-white focus:outline-none sm:text-sm"
             />
             {searchQuery && (
               <button
@@ -122,7 +122,7 @@ export function ShopCatalog({
               id="catalog-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="min-h-[44px] w-full rounded-full border border-[#E7DDD0] bg-[#FAF6F0] px-4 py-2 text-sm font-medium text-[#2D2420] focus:border-[#B35C5C] focus:outline-none sm:w-auto"
+              className="min-h-[44px] w-full rounded-full border border-[#E7DDD0] bg-[#FAF6F0] px-4 py-2 text-base font-medium text-[#2D2420] focus:border-[#B35C5C] focus:outline-none sm:w-auto sm:text-sm"
             >
               <option value="newest">Sort: Newest &amp; Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -134,7 +134,7 @@ export function ShopCatalog({
         {/* Category Filter Chips */}
         {!hideCategoryChips && (
           <div
-            className="flex gap-2 overflow-x-auto pb-1"
+            className="no-scrollbar flex gap-2 overflow-x-auto pb-1"
             role="group"
             aria-label="Filter by category"
           >
@@ -219,7 +219,7 @@ export function ShopCatalog({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           {filteredProducts.map((product) => (
             <ProductCard
               key={product.id}

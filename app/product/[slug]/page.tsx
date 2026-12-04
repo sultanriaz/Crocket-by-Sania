@@ -99,7 +99,7 @@ export default async function ProductPage({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-8 pb-24 sm:px-6 sm:py-12 md:pb-16">
+    <div className="mx-auto max-w-6xl px-4 pt-6 pb-28 sm:px-6 sm:py-12 md:pb-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -131,7 +131,7 @@ export default async function ProductPage({
           </>
         )}
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-        <span className="font-medium text-[#2D2420]" aria-current="page">
+        <span className="max-w-[190px] truncate font-medium text-[#2D2420] sm:max-w-none" aria-current="page">
           {product.name}
         </span>
       </nav>
@@ -153,7 +153,7 @@ export default async function ProductPage({
             actionHref="/shop"
           />
 
-          <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-7 sm:gap-5 lg:grid-cols-4">
             {related.map((item) => (
               <ProductCard key={item.id} product={item} siteUrl={siteUrl} />
             ))}
