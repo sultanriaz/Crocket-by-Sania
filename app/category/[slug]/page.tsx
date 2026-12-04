@@ -64,7 +64,7 @@ export default async function CategoryPage({
     <div className="mx-auto max-w-6xl px-4 pt-8 pb-24 sm:px-6 sm:py-14">
       <Link
         href="/shop"
-        className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-[#5E4E46] transition-colors hover:text-[#B35C5C]"
+        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[#5E4E46] transition-colors hover:text-[#B35C5C]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         <span>Back to full shop</span>
@@ -100,7 +100,7 @@ export default async function CategoryPage({
           <Link
             key={cat.slug}
             href={`/category/${cat.slug}`}
-            className={`inline-flex min-h-[40px] shrink-0 items-center rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm ${
+            className={`inline-flex min-h-[44px] shrink-0 items-center rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
               cat.slug === category.slug
                 ? "bg-[#B35C5C] text-white"
                 : "border border-[#E7DDD0] bg-white text-[#5E4E46] hover:bg-[#F3ECE2] hover:text-[#2D2420]"

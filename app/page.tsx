@@ -139,7 +139,7 @@ export default function HomePage() {
                   href={instagram.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[36px] items-center gap-1.5 font-semibold text-[#B35C5C] hover:text-[#9B4B4B]"
+                  className="-mx-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-2 font-semibold text-[#B35C5C] hover:text-[#9B4B4B]"
                 >
                   <Instagram className="h-4 w-4" aria-hidden="true" />
                   <span>{instagram.handle}</span>

@@ -55,12 +55,12 @@ export function Footer() {
             <h3 className="font-serif text-base font-semibold text-[#2D2420]">
               Collections
             </h3>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 md:grid-cols-1">
+            <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-0.5 md:grid-cols-1">
               {categories.map((cat) => (
                 <li key={cat.slug}>
                   <Link
                     href={`/category/${cat.slug}`}
-                    className="inline-flex min-h-[36px] items-center text-sm text-[#5E4E46] transition-colors hover:text-[#B35C5C]"
+                    className="inline-flex min-h-[44px] items-center text-sm text-[#5E4E46] transition-colors hover:text-[#B35C5C]"
                   >
                     {cat.name}
                   </Link>
@@ -74,11 +74,11 @@ export function Footer() {
             <h3 className="font-serif text-base font-semibold text-[#2D2420]">
               Shop &amp; Info
             </h3>
-            <ul className="mt-3 space-y-1.5">
+            <ul className="mt-2 space-y-0.5">
               <li>
                 <Link
                   href="/shop"
-                  className="inline-flex min-h-[36px] items-center text-sm text-[#5E4E46] transition-colors hover:text-[#B35C5C]"
+                  className="inline-flex min-h-[44px] items-center text-sm text-[#5E4E46] transition-colors hover:text-[#B35C5C]"
                 >
                   All Products
                 </Link>
@@ -86,7 +86,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/about"
-                  className="inline-flex min-h-[36px] items-center text-sm text-[#5E4E46] transition-colors hover:text-[#B35C5C]"
+                  className="inline-flex min-h-[44px] items-center text-sm text-[#5E4E46] transition-colors hover:text-[#B35C5C]"
                 >
                   About the Maker
                 </Link>
@@ -94,7 +94,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/how-to-order"
-                  className="inline-flex min-h-[36px] items-center text-sm text-[#5E4E46] transition-colors hover:text-[#B35C5C]"
+                  className="inline-flex min-h-[44px] items-center text-sm text-[#5E4E46] transition-colors hover:text-[#B35C5C]"
                 >
                   How to Order &amp; FAQ
                 </Link>
@@ -102,7 +102,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-[36px] items-center text-sm text-[#5E4E46] transition-colors hover:text-[#B35C5C]"
+                  className="inline-flex min-h-[44px] items-center text-sm text-[#5E4E46] transition-colors hover:text-[#B35C5C]"
                 >
                   Contact
                 </Link>
@@ -125,7 +125,7 @@ export function Footer() {
             href={siteConfig.developer.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#5E4E46]/35 bg-transparent px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#5E4E46] transition-colors hover:border-[#2D2420] hover:bg-[#FAF6F0] hover:text-[#2D2420]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#5E4E46]/35 bg-transparent px-4 py-2 text-[11px] font-semibold tracking-[0.16em] text-[#5E4E46] transition-colors hover:border-[#2D2420] hover:bg-[#FAF6F0] hover:text-[#2D2420]"
           >
             <span>{siteConfig.developer.label}</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

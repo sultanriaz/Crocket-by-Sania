@@ -145,13 +145,13 @@ export function BasketDrawer({ siteUrl }: { siteUrl: string }) {
                         type="button"
                         onClick={() => removeItem(item.key)}
                         aria-label={`Remove ${item.name} from basket`}
-                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#5E4E46] transition-colors hover:bg-[#F4E4E2] hover:text-[#9B4B4B]"
+                        className="-mt-1 -mr-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#5E4E46] transition-colors hover:bg-[#F4E4E2] hover:text-[#9B4B4B]"
                       >
                         <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
 
-                    <div className="mt-2 flex items-center justify-between">
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                       <div className="inline-flex items-center rounded-full border border-[#E7DDD0] bg-[#FAF6F0]">
                         <button
                           type="button"
@@ -159,7 +159,7 @@ export function BasketDrawer({ siteUrl }: { siteUrl: string }) {
                             updateQuantity(item.key, item.quantity - 1)
                           }
                           aria-label={`Decrease quantity of ${item.name}`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#2D2420] hover:bg-[#F3ECE2]"
+                          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#2D2420] hover:bg-[#F3ECE2]"
                         >
                           <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -172,7 +172,7 @@ export function BasketDrawer({ siteUrl }: { siteUrl: string }) {
                             updateQuantity(item.key, item.quantity + 1)
                           }
                           aria-label={`Increase quantity of ${item.name}`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#2D2420] hover:bg-[#F3ECE2]"
+                          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#2D2420] hover:bg-[#F3ECE2]"
                         >
                           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -235,7 +235,7 @@ export function BasketDrawer({ siteUrl }: { siteUrl: string }) {
               <button
                 type="button"
                 onClick={clearBasket}
-                className="inline-flex min-h-[40px] w-full items-center justify-center rounded-full text-xs font-medium text-[#5E4E46] transition-colors hover:bg-[#F3ECE2] hover:text-[#2D2420]"
+                className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full text-xs font-medium text-[#5E4E46] transition-colors hover:bg-[#F3ECE2] hover:text-[#2D2420]"
               >
                 Clear basket
               </button>

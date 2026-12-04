@@ -95,14 +95,14 @@ export function ShopCatalog({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search hats, mufflers, dresses..."
               aria-label="Search crochet products"
-              className="min-h-[44px] w-full rounded-full border border-[#E7DDD0] bg-[#FAF6F0] pr-10 pl-10 text-base text-[#2D2420] placeholder:text-[#5E4E46]/70 focus:border-[#B35C5C] focus:bg-white focus:outline-none sm:text-sm"
+              className="min-h-[44px] w-full rounded-full border border-[#E7DDD0] bg-[#FAF6F0] pr-12 pl-10 text-base text-[#2D2420] placeholder:text-[#5E4E46]/70 focus:border-[#B35C5C] focus:bg-white focus:outline-none sm:text-sm"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-[#5E4E46] hover:bg-[#E7DDD0]/60"
+                className="absolute top-1/2 right-0.5 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-[#5E4E46] hover:bg-[#E7DDD0]/60"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -143,7 +143,7 @@ export function ShopCatalog({
               onClick={() => setSelectedCategory("all")}
               aria-pressed={selectedCategory === "all"}
               className={clsx(
-                "min-h-[40px] shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm",
+                "min-h-[44px] shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm",
                 selectedCategory === "all"
                   ? "bg-[#B35C5C] text-white"
                   : "border border-[#E7DDD0] bg-[#FAF6F0] text-[#5E4E46] hover:bg-[#F3ECE2] hover:text-[#2D2420]"
@@ -160,7 +160,7 @@ export function ShopCatalog({
                   onClick={() => setSelectedCategory(cat.slug)}
                   aria-pressed={active}
                   className={clsx(
-                    "min-h-[40px] shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:text-sm",
+                    "min-h-[44px] shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm",
                     active
                       ? "bg-[#B35C5C] text-white"
                       : "border border-[#E7DDD0] bg-[#FAF6F0] text-[#5E4E46] hover:bg-[#F3ECE2] hover:text-[#2D2420]"
@@ -187,7 +187,7 @@ export function ShopCatalog({
           <button
             type="button"
             onClick={resetFilters}
-            className="min-h-[36px] rounded-full px-3 text-xs font-semibold text-[#B35C5C] hover:bg-[#F4E4E2]"
+            className="min-h-[44px] rounded-full px-3 text-xs font-semibold text-[#B35C5C] hover:bg-[#F4E4E2]"
           >
             Reset filters
           </button>

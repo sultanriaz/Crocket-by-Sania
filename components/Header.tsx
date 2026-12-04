@@ -140,7 +140,7 @@ export function Header() {
               href={siteConfig.developer.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden min-h-[40px] items-center gap-1 whitespace-nowrap rounded-full border border-[#5E4E46]/30 bg-white/80 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#5E4E46] transition-colors hover:border-[#2D2420] hover:bg-white hover:text-[#2D2420] sm:inline-flex"
+              className="hidden min-h-[44px] items-center gap-1 whitespace-nowrap rounded-full border border-[#5E4E46]/30 bg-white/80 px-3.5 py-2 text-[10px] font-semibold tracking-[0.14em] text-[#5E4E46] transition-colors hover:border-[#2D2420] hover:bg-white hover:text-[#2D2420] sm:inline-flex"
             >
               <span>{siteConfig.developer.label}</span>
               <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -229,7 +229,7 @@ export function Header() {
                   href={siteConfig.developer.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#5E4E46]/35 px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#5E4E46] transition-colors hover:border-[#2D2420] hover:text-[#2D2420]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#5E4E46]/35 px-5 py-2 text-[11px] font-semibold tracking-[0.16em] text-[#5E4E46] transition-colors hover:border-[#2D2420] hover:text-[#2D2420]"
                 >
                   <span>{siteConfig.developer.label}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
