@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { categories } from "@/data/products";
+import { BrandLogo } from "@/components/BrandLogo";
 import { SocialIcon } from "@/components/SocialIcons";
 import { buildGeneralInquiryMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -15,16 +16,8 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand summary */}
           <div className="space-y-4 md:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <span
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F4E4E2] font-serif text-base font-bold text-[#B35C5C] ring-1 ring-[#E6C9C6]"
-                aria-hidden="true"
-              >
-                S
-              </span>
-              <span className="font-serif text-xl font-semibold">
-                {siteConfig.brandName}
-              </span>
+            <Link href="/" className="group inline-flex items-center">
+              <BrandLogo showSubtitle />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-[#5E4E46]">
               {siteConfig.tagline} Every hat, muffler, winter dress, and baby

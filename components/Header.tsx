@@ -3,10 +3,11 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
 import clsx from "clsx";
 import { siteConfig } from "@/config/site";
 import { useBasket } from "@/context/BasketContext";
+import { BrandLogo } from "@/components/BrandLogo";
 import { SocialIcon } from "@/components/SocialIcons";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { buildCustomOrderMessage } from "@/lib/whatsapp";
@@ -63,23 +64,16 @@ export function Header() {
           {/* Brand Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 rounded-full py-1 pr-2 transition-opacity hover:opacity-85"
+            className="group flex items-center rounded-full py-1 pr-2 transition-opacity hover:opacity-90"
           >
-            <span
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F4E4E2] font-serif text-base font-bold text-[#B35C5C] ring-1 ring-[#E6C9C6]"
-              aria-hidden="true"
-            >
-              S
-            </span>
-            <span className="font-serif text-lg font-semibold tracking-tight text-[#2D2420] sm:text-xl">
-              {siteConfig.brandName}
-            </span>
+            <BrandLogo showSubtitle className="hidden sm:inline-flex" />
+            <BrandLogo size="sm" className="sm:hidden" />
           </Link>
 
           {/* Desktop Nav */}
           <nav
             aria-label="Main navigation"
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-0.5 md:flex lg:gap-1"
           >
             {navLinks.map((link) => {
               const isActive =
@@ -91,7 +85,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   className={clsx(
-                    "inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-medium transition-colors",
+                    "inline-flex min-h-[44px] items-center rounded-full px-2.5 text-[13px] font-medium transition-colors lg:px-3.5 lg:text-sm",
                     isActive
                       ? "bg-[#F4E4E2] text-[#9B4B4B] font-semibold"
                       : "text-[#5E4E46] hover:bg-[#F3ECE2] hover:text-[#2D2420]"
@@ -103,7 +97,7 @@ export function Header() {
             })}
           </nav>
 
-          {/* Right Actions: Socials + Basket */}
+          {/* Right Actions: Socials + Basket + Developer */}
           <div className="flex items-center gap-1.5 sm:gap-2">
             {siteConfig.socials.map((social) => (
               <a
@@ -112,7 +106,7 @@ export function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Follow ${siteConfig.brandName} on ${social.name}`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#5E4E46] transition-colors hover:bg-[#F4E4E2] hover:text-[#B35C5C]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#5E4E46] transition-colors hover:bg-[#F4E4E2] hover:text-[#B35C5C] sm:h-11 sm:w-11"
               >
                 <SocialIcon icon={social.icon} className="h-5 w-5" />
               </a>
@@ -122,10 +116,10 @@ export function Header() {
               type="button"
               onClick={openDrawer}
               aria-label={`Open order basket${isHydrated && totalCount > 0 ? ` (${totalCount} items)` : ""}`}
-              className="relative inline-flex h-11 items-center gap-2 rounded-full border border-[#E7DDD0] bg-white px-3.5 text-sm font-semibold text-[#2D2420] shadow-xs transition-colors hover:border-[#B35C5C]/40 hover:bg-[#F8F1E7]"
+              className="relative inline-flex h-11 items-center gap-2 rounded-full border border-[#E7DDD0] bg-white px-3 text-sm font-semibold text-[#2D2420] shadow-xs transition-colors hover:border-[#B35C5C]/40 hover:bg-[#F8F1E7] lg:px-3.5"
             >
               <ShoppingBag className="h-4 w-4 text-[#B35C5C]" aria-hidden="true" />
-              <span className="hidden sm:inline">Basket</span>
+              <span className="hidden lg:inline">Basket</span>
               <span
                 className={clsx(
                   "inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-xs font-bold transition-opacity",
@@ -137,6 +131,16 @@ export function Header() {
                 {isHydrated ? totalCount : 0}
               </span>
             </button>
+
+            <a
+              href={siteConfig.developer.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden min-h-[38px] items-center gap-1 rounded-full border border-[#5E4E46]/30 bg-white/80 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#5E4E46] transition-colors hover:border-[#2D2420] hover:bg-white hover:text-[#2D2420] md:inline-flex"
+            >
+              <span>{siteConfig.developer.label}</span>
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </header>
@@ -150,9 +154,7 @@ export function Header() {
           aria-label="Mobile navigation"
         >
           <div className="flex h-16 items-center justify-between border-b border-[#E7DDD0] px-4">
-            <span className="font-serif text-lg font-semibold text-[#2D2420]">
-              {siteConfig.brandName}
-            </span>
+            <BrandLogo size="sm" />
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
@@ -217,6 +219,17 @@ export function Header() {
                     </a>
                   ))}
                 </div>
+              </div>
+              <div className="flex justify-center pt-1">
+                <a
+                  href={siteConfig.developer.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#5E4E46]/35 px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#5E4E46] transition-colors hover:border-[#2D2420] hover:text-[#2D2420]"
+                >
+                  <span>{siteConfig.developer.label}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </nav>

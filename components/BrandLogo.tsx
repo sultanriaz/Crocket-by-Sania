@@ -1,0 +1,88 @@
+import React from "react";
+import clsx from "clsx";
+import { siteConfig } from "@/config/site";
+
+interface BrandLogoProps {
+  size?: "sm" | "md";
+  showSubtitle?: boolean;
+  className?: string;
+}
+
+/**
+ * Custom handmade crochet boutique emblem + serif wordmark.
+ */
+export function BrandLogo({
+  size = "md",
+  showSubtitle = false,
+  className,
+}: BrandLogoProps) {
+  const isSmall = size === "sm";
+
+  return (
+    <span className={clsx("inline-flex items-center gap-2.5", className)}>
+      <svg
+        viewBox="0 0 48 48"
+        className={clsx(
+          "shrink-0 transition-transform duration-300 group-hover:scale-105",
+          isSmall ? "h-9 w-9" : "h-10 w-10 sm:h-11 sm:w-11"
+        )}
+        aria-hidden="true"
+      >
+        {/* Warm cream & dusty rose medallion */}
+        <circle cx="24" cy="24" r="22.5" fill="#F4E4E2" stroke="#D9ABA7" strokeWidth="1.5" />
+        {/* Delicate stitched inner ring */}
+        <circle
+          cx="24"
+          cy="24"
+          r="18.5"
+          fill="none"
+          stroke="#B35C5C"
+          strokeOpacity="0.35"
+          strokeWidth="1.2"
+          strokeDasharray="2.5 3"
+        />
+        {/* Yarn ball loop motif */}
+        <path
+          d="M13 28.5 C16.5 22, 23 20.5, 29.5 24 C32.5 25.5, 34.5 28.5, 32.5 32 C30.5 35, 25 35.5, 20.5 33.5"
+          fill="none"
+          stroke="#55705A"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+        />
+        {/* Stylized crochet hook crossing softly */}
+        <path
+          d="M15.5 32.5 L31 15.5 C32.3 14.1, 34.4 14.3, 35 15.9 C35.5 17.2, 34.3 18.6, 32.8 18.4"
+          fill="none"
+          stroke="#9B4B4B"
+          strokeWidth="2.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Subtle S-monogram thread */}
+        <path
+          d="M27.5 16.5 C24.5 14, 19 15.2, 18.5 18.5 C18 22, 25 22.5, 24.5 26 C24 29, 19.5 29.5, 16.5 27.5"
+          fill="none"
+          stroke="#2D2420"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      <span className="flex flex-col leading-none">
+        <span
+          className={clsx(
+            "font-serif font-semibold tracking-tight text-[#2D2420]",
+            isSmall ? "text-lg" : "text-lg lg:text-xl"
+          )}
+        >
+          {siteConfig.brandName}
+        </span>
+        {showSubtitle && (
+          <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#55705A]">
+            Handmade Knit &amp; Crochet
+          </span>
+        )}
+      </span>
+    </span>
+  );
+}
