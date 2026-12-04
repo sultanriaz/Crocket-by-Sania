@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
@@ -11,6 +11,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { SocialIcon } from "@/components/SocialIcons";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { buildCustomOrderMessage } from "@/lib/whatsapp";
+import { useScrollLock } from "@/lib/useScrollLock";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -30,19 +31,8 @@ export function Header() {
     setOpenForPath(open ? pathname : null);
   };
 
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpenForPath(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [mobileMenuOpen]);
+  const closeMobileMenu = useCallback(() => setOpenForPath(null), []);
+  useScrollLock(mobileMenuOpen, closeMobileMenu);
 
   return (
     <>
@@ -152,12 +142,12 @@ export function Header() {
       {/* Full-screen mobile & tablet navigation drawer */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-[#FAF6F0] lg:hidden"
+          className="fixed inset-0 z-50 flex h-dvh max-h-dvh flex-col bg-[#FAF6F0] lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
         >
-          <div className="flex h-16 items-center justify-between border-b border-[#E7DDD0] px-4">
+          <div className="flex min-h-[64px] shrink-0 items-center justify-between border-b border-[#E7DDD0] px-4 pt-[env(safe-area-inset-top)]">
             <BrandLogo size="sm" />
             <button
               type="button"
@@ -171,7 +161,7 @@ export function Header() {
 
           <nav
             aria-label="Mobile navigation links"
-            className="flex flex-1 flex-col justify-between overflow-y-auto px-5 py-6"
+            className="flex flex-1 flex-col justify-between overflow-y-auto overscroll-contain px-5 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
           >
             <ul className="space-y-2">
               {navLinks.map((link) => {

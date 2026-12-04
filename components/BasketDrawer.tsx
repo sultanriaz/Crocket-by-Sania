@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useBasket } from "@/context/BasketContext";
 import { formatPrice } from "@/lib/format";
 import { buildBasketOrderMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+import { useScrollLock } from "@/lib/useScrollLock";
 
 export function BasketDrawer({ siteUrl }: { siteUrl: string }) {
   const {
@@ -21,19 +22,7 @@ export function BasketDrawer({ siteUrl }: { siteUrl: string }) {
     clearBasket,
   } = useBasket();
 
-  useEffect(() => {
-    if (!isDrawerOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeDrawer();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [isDrawerOpen, closeDrawer]);
+  useScrollLock(isDrawerOpen, closeDrawer);
 
   if (!isDrawerOpen) return null;
 
@@ -51,7 +40,7 @@ export function BasketDrawer({ siteUrl }: { siteUrl: string }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end"
+      className="fixed inset-0 z-50 flex h-dvh justify-end"
       role="dialog"
       aria-modal="true"
       aria-label="Order basket"
@@ -61,13 +50,13 @@ export function BasketDrawer({ siteUrl }: { siteUrl: string }) {
         type="button"
         aria-label="Close order basket"
         onClick={closeDrawer}
-        className="fixed inset-0 bg-[#2D2420]/45 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 touch-none bg-[#2D2420]/45 backdrop-blur-xs transition-opacity"
       />
 
       {/* Slide-over panel */}
-      <div className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FAF6F0] shadow-2xl">
+      <div className="relative z-10 flex h-dvh max-h-dvh w-full max-w-md flex-col bg-[#FAF6F0] shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#E7DDD0] bg-white px-5 py-4">
+        <div className="flex shrink-0 items-center justify-between border-b border-[#E7DDD0] bg-white px-4 py-3.5 pt-[max(0.875rem,env(safe-area-inset-top))] sm:px-5 sm:py-4">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-5 w-5 text-[#B35C5C]" aria-hidden="true" />
             <h2 className="font-serif text-lg font-semibold text-[#2D2420]">
@@ -85,7 +74,7 @@ export function BasketDrawer({ siteUrl }: { siteUrl: string }) {
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
           {isEmpty ? (
             <div className="flex h-full flex-col items-center justify-center py-12 text-center">
               <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#F4E4E2] text-[#B35C5C]">
@@ -151,7 +140,7 @@ export function BasketDrawer({ siteUrl }: { siteUrl: string }) {
                       </button>
                     </div>
 
-                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                    <div className="mt-2 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
                       <div className="inline-flex items-center rounded-full border border-[#E7DDD0] bg-[#FAF6F0]">
                         <button
                           type="button"
@@ -192,7 +181,7 @@ export function BasketDrawer({ siteUrl }: { siteUrl: string }) {
         </div>
 
         {/* Footer */}
-        <div className="border-t border-[#E7DDD0] bg-white p-5">
+        <div className="shrink-0 border-t border-[#E7DDD0] bg-white px-4 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-5 sm:pt-5">
           {!isEmpty && (
             <div className="mb-4 space-y-1.5">
               <div className="flex items-center justify-between text-sm">
