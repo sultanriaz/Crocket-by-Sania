@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { siteConfig } from "@/config/site";
 
 interface BrandLogoProps {
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "responsive";
   showSubtitle?: boolean;
   subtitleClassName?: string;
   className?: string;
@@ -18,13 +18,23 @@ export function BrandLogo({
   subtitleClassName,
   className,
 }: BrandLogoProps) {
-  const isSmall = size === "sm";
+  const iconSizeClass = {
+    sm: "h-8 w-8",
+    md: "h-10 w-10 lg:h-11 lg:w-11",
+    responsive: "h-7 w-7 sm:h-10 sm:w-10 lg:h-11 lg:w-11",
+  }[size];
+
+  const titleSizeClass = {
+    sm: "text-[15px] sm:text-lg",
+    md: "text-lg xl:text-xl",
+    responsive: "text-[15px] sm:text-lg xl:text-xl",
+  }[size];
 
   return (
     <span
       className={clsx(
         "inline-flex min-w-0 items-center",
-        isSmall ? "gap-1.5" : "gap-2.5",
+        size === "md" ? "gap-2.5" : "gap-1.5 sm:gap-2.5",
         className
       )}
     >
@@ -32,7 +42,7 @@ export function BrandLogo({
         viewBox="0 0 48 48"
         className={clsx(
           "shrink-0 transition-transform duration-300 group-hover:scale-105",
-          isSmall ? "h-7 w-7 sm:h-8 sm:w-8" : "h-10 w-10 lg:h-11 lg:w-11"
+          iconSizeClass
         )}
         aria-hidden="true"
       >
@@ -80,7 +90,7 @@ export function BrandLogo({
         <span
           className={clsx(
             "whitespace-nowrap font-serif font-semibold tracking-tight text-[#2D2420]",
-            isSmall ? "text-[15px] sm:text-lg" : "text-lg xl:text-xl"
+            titleSizeClass
           )}
         >
           {siteConfig.brandName}

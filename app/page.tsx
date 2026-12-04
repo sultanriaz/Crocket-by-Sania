@@ -126,17 +126,11 @@ export default function HomePage() {
 
               <WhatsAppButton
                 message={buildGeneralInquiryMessage()}
-                label="WhatsApp"
-                variant="primary"
-                size="md"
-                className="sm:hidden"
-              />
-              <WhatsAppButton
-                message={buildGeneralInquiryMessage()}
+                mobileLabel="WhatsApp"
                 label="Order on WhatsApp"
                 variant="primary"
                 size="lg"
-                className="hidden sm:inline-flex"
+                className="min-h-[46px] px-4 text-sm sm:min-h-[50px] sm:px-6 sm:text-base"
               />
             </div>
 

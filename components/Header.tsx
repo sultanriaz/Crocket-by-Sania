@@ -57,11 +57,10 @@ export function Header() {
             className="group flex min-w-0 items-center rounded-full py-1 pr-1 transition-opacity hover:opacity-90 sm:pr-2"
           >
             <BrandLogo
+              size="responsive"
               showSubtitle
               subtitleClassName="hidden xl:block"
-              className="hidden sm:inline-flex"
             />
-            <BrandLogo size="sm" className="sm:hidden" />
           </Link>
 
           {/* Desktop Nav (lg+ so 768px tablets never wrap or crowd) */}

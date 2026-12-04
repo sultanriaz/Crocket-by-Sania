@@ -10,6 +10,7 @@ interface WhatsAppButtonProps {
   message?: string;
   href?: string;
   label?: string;
+  mobileLabel?: string;
   variant?: "primary" | "secondary" | "soft" | "ghost";
   size?: "sm" | "md" | "lg";
   fullWidth?: boolean;
@@ -21,6 +22,7 @@ export function WhatsAppButton({
   message,
   href,
   label = "Order on WhatsApp",
+  mobileLabel,
   variant = "primary",
   size = "md",
   fullWidth = false,
@@ -61,7 +63,14 @@ export function WhatsAppButton({
       )}
     >
       <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-      <span>{label}</span>
+      {mobileLabel ? (
+        <>
+          <span className="sm:hidden">{mobileLabel}</span>
+          <span className="hidden sm:inline">{label}</span>
+        </>
+      ) : (
+        <span>{label}</span>
+      )}
     </a>
   );
 }
