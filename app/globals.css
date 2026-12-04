@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #faf6f0;
+  --bg-surface: #ffffff;
+  --bg-soft: #f3ece2;
+  --bg-warm-tint: #f8f1e7;
+  --text-primary: #2d2420;
+  --text-muted: #5e4e46;
+  --rose-primary: #b35c5c;
+  --rose-hover: #9b4b4b;
+  --rose-soft: #f4e4e2;
+  --rose-border: #e6c9c6;
+  --sage-primary: #55705a;
+  --sage-hover: #445b48;
+  --sage-soft: #e5ece5;
+  --butter-soft: #fbf1d4;
+  --butter-accent: #f4d58d;
+  --border-warm: #e7ddd0;
+  --whatsapp-green: #1e7d46;
+  --whatsapp-hover: #176638;
+}
+
+@theme inline {
+  --color-cream: var(--bg-cream);
+  --color-surface: var(--bg-surface);
+  --color-soft: var(--bg-soft);
+  --color-espresso: var(--text-primary);
+  --color-cocoa: var(--text-muted);
+  --color-rose-brand: var(--rose-primary);
+  --color-rose-hover: var(--rose-hover);
+  --color-rose-soft: var(--rose-soft);
+  --color-sage-brand: var(--sage-primary);
+  --color-sage-soft: var(--sage-soft);
+  --color-butter-soft: var(--butter-soft);
+  --color-butter-accent: var(--butter-accent);
+  --color-warm-border: var(--border-warm);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Subtle stitch-inspired dot/dash surface background utility */
+.crochet-pattern-bg {
+  background-image: radial-gradient(
+    rgba(179, 92, 92, 0.08) 1.25px,
+    transparent 1.25px
+  );
+  background-size: 22px 22px;
+}
+
+/* Accessible focus ring across all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--rose-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

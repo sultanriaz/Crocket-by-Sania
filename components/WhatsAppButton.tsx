@@ -1,0 +1,85 @@
+import React from "react";
+import { MessageCircle } from "lucide-react";
+import clsx from "clsx";
+import { buildGeneralInquiryMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
+
+interface WhatsAppButtonProps {
+  message?: string;
+  href?: string;
+  label?: string;
+  variant?: "primary" | "secondary" | "soft" | "ghost";
+  size?: "sm" | "md" | "lg";
+  fullWidth?: boolean;
+  className?: string;
+  ariaLabel?: string;
+}
+
+export function WhatsAppButton({
+  message,
+  href,
+  label = "Order on WhatsApp",
+  variant = "primary",
+  size = "md",
+  fullWidth = false,
+  className,
+  ariaLabel,
+}: WhatsAppButtonProps) {
+  const targetUrl =
+    href ?? buildWhatsAppUrl(message ?? buildGeneralInquiryMessage());
+
+  const variantClasses = {
+    primary:
+      "bg-[#1E7D46] text-white hover:bg-[#176638] shadow-sm hover:shadow",
+    secondary:
+      "bg-[#B35C5C] text-white hover:bg-[#9B4B4B] shadow-sm hover:shadow",
+    soft: "bg-[#E5ECE5] text-[#2D2420] hover:bg-[#D7E3D7] border border-[#C6D6C7]",
+    ghost:
+      "border border-[#1E7D46]/35 bg-white text-[#1E7D46] hover:bg-[#E5ECE5]/50",
+  }[variant];
+
+  const sizeClasses = {
+    sm: "min-h-[44px] px-4 py-2 text-xs sm:text-sm",
+    md: "min-h-[44px] px-5 py-2.5 text-sm",
+    lg: "min-h-[48px] px-6 py-3 text-base",
+  }[size];
+
+  return (
+    <a
+      href={targetUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={ariaLabel ?? label}
+      className={clsx(
+        "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200",
+        variantClasses,
+        sizeClasses,
+        fullWidth && "w-full",
+        className
+      )}
+    >
+      <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span>{label}</span>
+    </a>
+  );
+}
+
+/**
+ * Floating bottom-right WhatsApp button visible on every page.
+ * Safe-area aware and positioned to stay clear of mobile sticky bars.
+ */
+export function FloatingWhatsApp() {
+  const url = buildWhatsAppUrl(buildGeneralInquiryMessage());
+
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with Crochet by Sania on WhatsApp"
+      className="fixed right-4 bottom-20 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1E7D46] text-white shadow-lg ring-4 ring-[#FAF6F0]/90 transition-transform duration-200 hover:scale-105 hover:bg-[#176638] sm:right-6 sm:bottom-6 sm:h-14 sm:w-auto sm:gap-2.5 sm:px-5"
+    >
+      <MessageCircle className="h-6 w-6 shrink-0" aria-hidden="true" />
+      <span className="hidden text-sm font-semibold sm:inline">WhatsApp</span>
+    </a>
+  );
+}
